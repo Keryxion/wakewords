@@ -22,7 +22,6 @@ repository, so older links to it may not mean this catalog.
 | Penny | [words/penny](words/penny/) | microWakeWord, openWakeWord |
 | Sakura | [words/sakura](words/sakura/) | microWakeWord, openWakeWord |
 | Hermie | [words/hermie](words/hermie/) | microWakeWord, openWakeWord |
-| Arya | [words/arya](words/arya/) | microWakeWord, openWakeWord |
 
 Devices start with a bundled Hey Sakura model. A server reads this dictionary,
 downloads a selected entry's files, verifies their hashes, caches them locally,
@@ -149,7 +148,7 @@ READMEs preserve known accuracy limitations. They do not change client defaults.
 
 Release assets are public. A device can add a microWakeWord model directly from
 its manifest URL, for example
-`https://github.com/Keryxion/wakewords/releases/download/models-2026-11-17.1/arya-microwakeword.json`:
+`https://github.com/Keryxion/wakewords/releases/download/models-2026-11-17.2/hey_arya-microwakeword.json`:
 it downloads the manifest, then the TFLite file named beside it, and checks the
 manifest's `sha256`. Devices only compete in wake arbitration for the same
 phrase when they load the same manifest.
