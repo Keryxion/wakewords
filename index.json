@@ -28,7 +28,7 @@
       "id": "hey_arya",
       "phrase": "Hey Arya",
       "description": "English Hey Arya wake phrase for microWakeWord and openWakeWord. Published models with documented accuracy limitations.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "languages": [
         "en"
       ],
@@ -43,7 +43,18 @@
       "manifest": "words/hey_arya/wakeword.json",
       "readme": "words/hey_arya/README.md",
       "evaluations": {
-        "micro_wake_word": null,
+        "micro_wake_word": {
+          "sensitivity": 95.45,
+          "specificity": 95.0,
+          "model_sha256": "b7a83d88451810cfbebb11483e4a627a5caa35dda66535da465081565d1f5adf",
+          "dataset": "owner Hey Arya recordings (22 positives, 120 negative clips)",
+          "conditions": "Human microphone recordings replayed on the host with the micro frontend; not target-device testing.",
+          "settings": {
+            "probability_cutoff": 0.91,
+            "sliding_window_size": 5
+          },
+          "report": "https://github.com/Keryxion/wakeword-training/blob/main/evaluations/hey-arya-sweeps-2026-12-03.md"
+        },
         "open_wake_word": {
           "sensitivity": 100.0,
           "specificity": 92.31,
