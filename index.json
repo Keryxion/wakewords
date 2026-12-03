@@ -2,30 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "id": "arya",
-      "phrase": "Arya",
-      "description": "English Arya wake word for microWakeWord and openWakeWord. Published models with documented accuracy limitations.",
-      "version": "1.0.0",
-      "languages": [
-        "en"
-      ],
-      "engines": [
-        "micro_wake_word",
-        "open_wake_word"
-      ],
-      "tags": [
-        "assistant-name",
-        "bare-name",
-        "experimental"
-      ],
-      "manifest": "words/arya/wakeword.json",
-      "readme": "words/arya/README.md",
-      "evaluations": {
-        "micro_wake_word": null,
-        "open_wake_word": null
-      }
-    },
-    {
       "id": "hermie",
       "phrase": "Hermie",
       "description": "English Hermie wake word for microWakeWord and openWakeWord. Published models with documented accuracy limitations.",
