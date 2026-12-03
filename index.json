@@ -53,7 +53,7 @@
             "probability_cutoff": 0.91,
             "sliding_window_size": 5
           },
-          "report": "https://github.com/Keryxion/wakeword-training/blob/main/evaluations/hey-arya-sweeps-2026-12-03.md"
+          "report": "https://github.com/Keryxion/wakewords/releases/download/models-2026-12-03/hey_arya-microwakeword-evaluation.md"
         },
         "open_wake_word": {
           "sensitivity": 100.0,
