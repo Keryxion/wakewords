@@ -2,8 +2,8 @@
   "phrase": "Hey Penny",
   "models": {
     "open_wake_word": {
-      "url": "https://github.com/Keryxion/wakewords/releases/download/models-2026-11-17.1/hey_penny-openwakeword.onnx",
-      "sha256": "a022cbf11645d7b09584e69e7e65f278a231160ba283730b084fbdddcac93f45"
+      "url": "https://github.com/Keryxion/wakewords/releases/download/hey-penny-2026-12-03/hey_penny-openwakeword.onnx",
+      "sha256": "6aa53cff60c37be709cc487dbc94c181981d068906cadf1911c05bdba9f4320f"
     },
     "micro_wake_word": {
       "url": "https://github.com/Keryxion/wakewords/releases/download/models-2026-11-17.1/hey_penny-microwakeword.json",
