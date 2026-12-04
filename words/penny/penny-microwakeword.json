@@ -1,0 +1,19 @@
+{
+  "type": "micro",
+  "wake_word": "penny",
+  "author": "Keryxion",
+  "website": "https://github.com/Keryxion/wakewords",
+  "model": "penny-microwakeword.tflite",
+  "sha256": "02ad9698380e5d550fcdb5a467c30b82cf15953ca3c8cab6afaa1371dd881460",
+  "trained_languages": [
+    "en"
+  ],
+  "version": 2,
+  "micro": {
+    "probability_cutoff": 0.91,
+    "sliding_window_size": 5,
+    "feature_step_size": 10,
+    "tensor_arena_size": 30000,
+    "minimum_esphome_version": "2024.7.0"
+  }
+}

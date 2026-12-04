@@ -1,14 +1,18 @@
 # Repository instructions
 
-This repository is an install dictionary. Keep one phrase per words/<slug>/
-folder with wakeword.json and README.md, listed once in the root index.json with accurate discovery metadata. Publish installable model
-files as this repository's release assets, never in Git. Keep training and
-evaluation tooling in Keryxion/wakeword-training.
+Keep one catalog entry per phrase in `words/<slug>/`. Commit the installable
+ONNX head, TFLite model, and ESPHome manifest directly beside `wakeword.json`.
+Replace superseded models at the same path. Git tags identify historical
+versions. Keep training code and generated corpora in their respective repositories.
 
-Use versioned release URLs and verify SHA-256 for every file, including both
-microWakeWord's manifest and its referenced model. Preserve license attribution
-and evaluation limitations. Listing a model does not establish device validation
-or authorize changing client defaults. Do not commit credentials or binaries.
+Use a feature branch and PR. Update the phrase README and root index with the
+model's attribution, evaluation conditions and runtime settings. Pin model URLs
+to the corresponding Git tag and verify their SHA-256 values, including the
+TFLite referenced by the ESPHome manifest. Run `python3 tools/validate.py`
+and `git diff --check`. Never commit credentials.
 
-Use a feature branch and PR for subsequent changes. Run python3 tools/validate.py
-and git diff --check. Verify downloaded bytes before publishing new artifact pins.
+## Shared with other repositories
+
+Keryxion/hermes-converse reads this index and serves the selected models.
+The Arya clients bundle the Hey Arya models. Coordinate a bundled model update
+in the affected clients when their default changes.

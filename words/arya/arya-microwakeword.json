@@ -1,0 +1,19 @@
+{
+  "type": "micro",
+  "wake_word": "arya",
+  "author": "Keryxion",
+  "website": "https://github.com/Keryxion/wakewords",
+  "model": "arya-microwakeword.tflite",
+  "sha256": "b1c39479ed1f07d86b5081c3e95cbb2faa84dab9dd726ab027384058460b804b",
+  "trained_languages": [
+    "en"
+  ],
+  "version": 2,
+  "micro": {
+    "probability_cutoff": 0.91,
+    "sliding_window_size": 5,
+    "feature_step_size": 10,
+    "tensor_arena_size": 30000,
+    "minimum_esphome_version": "2024.7.0"
+  }
+}
