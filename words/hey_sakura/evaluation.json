@@ -1,0 +1,136 @@
+{
+  "target": "Hey Sakura",
+  "engine": "openWakeWord",
+  "conditions": "Host replay of seven held-out sessions from one speaker. One detector reset per clip. Device performance and continuous false wakes per hour remain unmeasured for this comparison.",
+  "settings": {
+    "threshold": 0.5,
+    "consecutive_frames": 3
+  },
+  "previous": {
+    "sha256": "0dee29ecdfe4abe8f01766bc56618dbc6fc11eb870e52416124597bd8412527c",
+    "sessions": {
+      "arya-bare-2026-11-13": {
+        "positive_clips": 0,
+        "positive_detections": 0,
+        "negative_clips": 20,
+        "negative_detections": 0
+      },
+      "cancel-human-2026-11-11": {
+        "positive_clips": 0,
+        "positive_detections": 0,
+        "negative_clips": 20,
+        "negative_detections": 0
+      },
+      "hermie-bare-2026-11-13": {
+        "positive_clips": 0,
+        "positive_detections": 0,
+        "negative_clips": 20,
+        "negative_detections": 0
+      },
+      "hey-sakura-owner-eval-2026-12-03": {
+        "positive_clips": 12,
+        "positive_detections": 7,
+        "negative_clips": 12,
+        "negative_detections": 1
+      },
+      "penny-bare-2026-11-13": {
+        "positive_clips": 0,
+        "positive_detections": 0,
+        "negative_clips": 20,
+        "negative_detections": 0
+      },
+      "sakura-bare-2026-11-13": {
+        "positive_clips": 1,
+        "positive_detections": 1,
+        "negative_clips": 19,
+        "negative_detections": 1
+      },
+      "saved-owner-bank-2026-11-10": {
+        "positive_clips": 2,
+        "positive_detections": 2,
+        "negative_clips": 39,
+        "negative_detections": 0
+      }
+    },
+    "summary": {
+      "positive_clips": 15,
+      "positive_detections": 10,
+      "negative_clips": 150,
+      "negative_detections": 2
+    }
+  },
+  "selected": {
+    "sha256": "d4803b619ca6fa54b4bb772beef5110edfb8cc046fd605ec1b9f40f81232f083",
+    "sessions": {
+      "arya-bare-2026-11-13": {
+        "positive_clips": 0,
+        "positive_detections": 0,
+        "negative_clips": 20,
+        "negative_detections": 0
+      },
+      "cancel-human-2026-11-11": {
+        "positive_clips": 0,
+        "positive_detections": 0,
+        "negative_clips": 20,
+        "negative_detections": 0
+      },
+      "hermie-bare-2026-11-13": {
+        "positive_clips": 0,
+        "positive_detections": 0,
+        "negative_clips": 20,
+        "negative_detections": 0
+      },
+      "hey-sakura-owner-eval-2026-12-03": {
+        "positive_clips": 12,
+        "positive_detections": 11,
+        "negative_clips": 12,
+        "negative_detections": 0
+      },
+      "penny-bare-2026-11-13": {
+        "positive_clips": 0,
+        "positive_detections": 0,
+        "negative_clips": 20,
+        "negative_detections": 0
+      },
+      "sakura-bare-2026-11-13": {
+        "positive_clips": 1,
+        "positive_detections": 1,
+        "negative_clips": 19,
+        "negative_detections": 1
+      },
+      "saved-owner-bank-2026-11-10": {
+        "positive_clips": 2,
+        "positive_detections": 2,
+        "negative_clips": 39,
+        "negative_detections": 0
+      }
+    },
+    "summary": {
+      "positive_clips": 15,
+      "positive_detections": 14,
+      "negative_clips": 150,
+      "negative_detections": 1
+    }
+  },
+  "synthetic_holdout": {
+    "source": "450 speaker-disjoint synthetic utterances from the mixed-voice run",
+    "previous": {
+      "positive_clips": 225,
+      "positive_detections": 112,
+      "negative_clips": 225,
+      "negative_detections": 4
+    },
+    "selected": {
+      "policy": {
+        "threshold": 0.5,
+        "consecutive": 3
+      },
+      "positives": 225,
+      "detected": 213,
+      "negatives": 225,
+      "false_activations": 0,
+      "recall": 0.9467,
+      "false_activation_rate": 0.0
+    }
+  }
+}

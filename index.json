@@ -53,7 +53,7 @@
             "probability_cutoff": 0.91,
             "sliding_window_size": 5
           },
-          "report": "https://github.com/Keryxion/wakewords/releases/download/models-2026-12-03/hey_arya-microwakeword-evaluation.md"
+          "report": "https://raw.githubusercontent.com/Keryxion/wakewords/models-2026-12-03/words/hey_arya/hey_arya-microwakeword-evaluation.md"
         },
         "open_wake_word": {
           "sensitivity": 100.0,
@@ -162,8 +162,8 @@
     {
       "id": "hey_sakura",
       "phrase": "Hey Sakura",
-      "description": "English Hey Sakura wake phrase for microWakeWord and openWakeWord. Published models with documented accuracy limitations.",
-      "version": "1.0.0",
+      "description": "English Hey Sakura wake phrase with the December 2026 openWakeWord model and the November 2026 microWakeWord model.",
+      "version": "1.1.0",
       "languages": [
         "en"
       ],
@@ -191,16 +191,16 @@
           "report": "https://github.com/Keryxion/wakeword-training/blob/cd2e0182d421b7563f5b428091046a38ab54c947/evaluations/noisy-bar-2026-11-10-summary.json"
         },
         "open_wake_word": {
-          "sensitivity": 50.0,
-          "specificity": 100.0,
-          "model_sha256": "0dee29ecdfe4abe8f01766bc56618dbc6fc11eb870e52416124597bd8412527c",
-          "dataset": "bar-all-20261110-quick",
-          "conditions": "Human browser microphone recordings in a noisy bar; host replay, not target-device testing.",
+          "sensitivity": 93.33,
+          "specificity": 99.33,
+          "model_sha256": "d4803b619ca6fa54b4bb772beef5110edfb8cc046fd605ec1b9f40f81232f083",
+          "dataset": "hey-sakura-owner-bank-2026-12-03",
+          "conditions": "Host replay of seven held-out sessions from one speaker. One detector reset per clip. Device performance and continuous false wakes per hour remain unmeasured for this comparison.",
           "settings": {
             "threshold": 0.5,
             "consecutive_frames": 3
           },
-          "report": "https://github.com/Keryxion/wakeword-training/blob/cd2e0182d421b7563f5b428091046a38ab54c947/evaluations/noisy-bar-2026-11-10-summary.json"
+          "report": "https://raw.githubusercontent.com/Keryxion/wakewords/hey-sakura-2026-12-03/words/hey_sakura/evaluation.json"
         }
       }
     },
