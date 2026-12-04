@@ -1,0 +1,19 @@
+{
+  "type": "micro",
+  "wake_word": "hey sakura",
+  "author": "Keryxion",
+  "website": "https://github.com/Keryxion/wakewords",
+  "model": "hey_sakura-microwakeword.tflite",
+  "sha256": "fccfbb47d37f6d4a00f1c6e3ac44f3ae3c08a1e4a7e9e4e681f58ef597af52a1",
+  "trained_languages": [
+    "en"
+  ],
+  "version": 2,
+  "micro": {
+    "probability_cutoff": 0.91,
+    "sliding_window_size": 5,
+    "feature_step_size": 10,
+    "tensor_arena_size": 30000,
+    "minimum_esphome_version": "2024.7.0"
+  }
+}

@@ -115,20 +115,25 @@ def validate(root, artifacts=None):
                     raise ValueError(f"Missing microWakeWord TFLite for {phrase}")
             for artifact in [model, *files]:
                 url = urlparse(artifact["url"])
-                if url.scheme != "https" or url.hostname != "github.com" or not re.fullmatch(
-                    r"/[^/]+/[^/]+/releases/download/[^/]+/[^/]+", url.path
-                ) or url.query or url.fragment or url.username or url.password:
-                    raise ValueError(f"Expected versioned GitHub release URL: {artifact['url']}")
-                if not re.fullmatch(r"[0-9a-f]{64}", artifact["sha256"]):
-                    raise ValueError(f"Invalid hash for {artifact['url']}")
+                match = re.fullmatch(
+                    r"/Keryxion/wakewords/([A-Za-z0-9_.-]+)/words/([a-z0-9_]+)/([A-Za-z0-9_-]+\.(?:onnx|json|tflite))",
+                    url.path,
+                )
+                if (url.scheme != "https" or url.netloc != "raw.githubusercontent.com" or not match
+                        or match[1] in {"main", "master", ".", ".."} or match[2] != metadata["id"]
+                        or url.query or url.fragment):
+                    raise ValueError(f"Expected a versioned URL for a file in {path.parent}: {artifact['url']}")
+                local = path.parent / match[3]
+                if hashlib.sha256(local.read_bytes()).hexdigest() != artifact["sha256"]:
+                    raise ValueError(f"Hash mismatch: {local}")
                 if artifacts is not None:
-                    local = artifacts / Path(url.path).name
-                    if hashlib.sha256(local.read_bytes()).hexdigest() != artifact["sha256"]:
-                        raise ValueError(f"Hash mismatch: {local}")
-            if artifacts is not None and engine == "micro_wake_word":
-                manifest = json.loads((artifacts / Path(urlparse(model["url"]).path).name).read_text())
+                    downloaded = artifacts / local.name
+                    if hashlib.sha256(downloaded.read_bytes()).hexdigest() != artifact["sha256"]:
+                        raise ValueError(f"Hash mismatch: {downloaded}")
+            if engine == "micro_wake_word":
+                manifest = json.loads((path.parent / Path(urlparse(model["url"]).path).name).read_text())
                 model_name = Path(urlparse(files[0]["url"]).path).name
-                if manifest["model"] != model_name:
+                if manifest["model"] != model_name or manifest.get("sha256", files[0]["sha256"]) != files[0]["sha256"]:
                     raise ValueError(f"Manifest references a different model for {phrase}")
         validate_evaluations(metadata, models)
     return len(entries)
