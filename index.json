@@ -162,7 +162,7 @@
     {
       "id": "hey_sakura",
       "phrase": "Hey Sakura",
-      "description": "English Hey Sakura wake phrase with a mixed-voice openWakeWord model and the November 2026 microWakeWord model.",
+      "description": "English Hey Sakura wake phrase with the December 2026 openWakeWord model and the November 2026 microWakeWord model.",
       "version": "1.1.0",
       "languages": [
         "en"
