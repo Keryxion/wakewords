@@ -2,8 +2,8 @@
   "phrase": "Hey Sakura",
   "models": {
     "open_wake_word": {
-      "url": "https://github.com/Keryxion/wakewords/releases/download/models-2026-11-17.1/hey_sakura-openwakeword.onnx",
-      "sha256": "0dee29ecdfe4abe8f01766bc56618dbc6fc11eb870e52416124597bd8412527c"
+      "url": "https://github.com/Keryxion/wakewords/releases/download/hey-sakura-2026-12-03/hey_sakura-openwakeword.onnx",
+      "sha256": "d4803b619ca6fa54b4bb772beef5110edfb8cc046fd605ec1b9f40f81232f083"
     },
     "micro_wake_word": {
       "url": "https://github.com/Keryxion/wakewords/releases/download/models-2026-11-17.1/hey_sakura-microwakeword.json",
