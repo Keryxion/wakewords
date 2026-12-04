@@ -1,15 +1,7 @@
 # Hey Penny
 
-Available as an openWakeWord ONNX head and a microWakeWord manifest plus TFLite
-model. The shared openWakeWord frontend stays bundled with the client.
+The openWakeWord entry uses the December 2026 mixed-voice ONNX head and the shared openWakeWord frontend. At threshold 0.5 with three consecutive 80 ms frames, it detected 12/12 wakes and fired on 0/12 negatives in one owner's microphone session. The previous head scored 9/12 and 1/12 on the same recordings. The packaged model was tested by host replay. Target-device validation is pending. [Evaluation, source attribution and checksums](https://github.com/Keryxion/wakeword-training/releases/tag/hey-penny-mixed-2026-12-03)
 
-The dictionary lists installable artifacts; inclusion is not a device-validation
-claim. These entries preserve the published 2026-11-09 versions, not an automatic
-selection of the newest training candidate.
+The microWakeWord entry uses the November 2026 release at cutoff 232 with a five-frame window. It detected 12/12 wakes and fired on 5/12 negatives in the December owner session. [Published microWakeWord assets](https://github.com/Keryxion/wakewords/releases/tag/models-2026-11-17.1)
 
-- openWakeWord evaluation: Selected Penny openWakeWord model on owner recordings (8/12 wakes incl. bare Penny, 0/70 negatives); below the 90% acceptance target.
-- microWakeWord evaluation: Owner host replay: 3/12 wakes, 4/70 negatives; misses bare Penny. Not selected (penny-microwakeword is better).
-
-Source: [models-2026-11-17.1 release](https://github.com/Keryxion/wakewords/releases/tag/models-2026-11-17.1). Built and first published in the training repository as [wake-models-2026-11-09](https://github.com/Keryxion/wakeword-training/releases/tag/wake-models-2026-11-09).
-Evaluation and detector settings: [training catalog](https://github.com/Keryxion/wakeword-training/blob/main/catalog/models.json).
-License notes: Training datasets include noncommercial/share-alike terms; retain attribution. See repository documentation.
+Training datasets include noncommercial/share-alike terms. Retain the original attributions and review the dataset license notes before redistribution.

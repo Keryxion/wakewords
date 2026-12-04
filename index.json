@@ -118,7 +118,7 @@
       "id": "hey_penny",
       "phrase": "Hey Penny",
       "description": "English Hey Penny wake phrase for microWakeWord and openWakeWord. Published models with documented accuracy limitations.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "languages": [
         "en"
       ],
@@ -146,16 +146,16 @@
           "report": "https://github.com/Keryxion/wakeword-training/blob/cd2e0182d421b7563f5b428091046a38ab54c947/evaluations/noisy-bar-2026-11-10-summary.json"
         },
         "open_wake_word": {
-          "sensitivity": 27.27,
+          "sensitivity": 100.0,
           "specificity": 100.0,
-          "model_sha256": "a022cbf11645d7b09584e69e7e65f278a231160ba283730b084fbdddcac93f45",
-          "dataset": "bar-all-20261110-quick",
-          "conditions": "Human browser microphone recordings in a noisy bar; host replay, not target-device testing.",
+          "model_sha256": "6aa53cff60c37be709cc487dbc94c181981d068906cadf1911c05bdba9f4320f",
+          "dataset": "hey-penny-owner-eval-2026-12-03",
+          "conditions": "One speaker, 12 wake phrases and 12 confusable negatives, host replay of the packaged model. Target-device validation pending.",
           "settings": {
             "threshold": 0.5,
             "consecutive_frames": 3
           },
-          "report": "https://github.com/Keryxion/wakeword-training/blob/cd2e0182d421b7563f5b428091046a38ab54c947/evaluations/noisy-bar-2026-11-10-summary.json"
+          "report": "https://github.com/Keryxion/wakeword-training/releases/download/hey-penny-mixed-2026-12-03/evaluation.md"
         }
       }
     },
