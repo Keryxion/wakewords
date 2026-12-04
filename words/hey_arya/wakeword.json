@@ -2,15 +2,15 @@
   "phrase": "Hey Arya",
   "models": {
     "open_wake_word": {
-      "url": "https://github.com/Keryxion/wakewords/releases/download/models-2026-11-17.2/hey_arya.onnx",
+      "url": "https://raw.githubusercontent.com/Keryxion/wakewords/models-2026-11-17.2/words/hey_arya/hey_arya.onnx",
       "sha256": "df8d9f9e9e07c4e10b032295645773613f3bcce0b7739ad2845c1eacf9f1ae3d"
     },
     "micro_wake_word": {
-      "url": "https://github.com/Keryxion/wakewords/releases/download/models-2026-12-03/hey_arya-microwakeword.json",
+      "url": "https://raw.githubusercontent.com/Keryxion/wakewords/models-2026-12-03/words/hey_arya/hey_arya-microwakeword.json",
       "sha256": "44fd6ce096c2e99ae403e15ae96b458e743a5ad30fd47b4c37651b761beb21a8",
       "files": [
         {
-          "url": "https://github.com/Keryxion/wakewords/releases/download/models-2026-12-03/hey_arya-microwakeword.tflite",
+          "url": "https://raw.githubusercontent.com/Keryxion/wakewords/models-2026-12-03/words/hey_arya/hey_arya-microwakeword.tflite",
           "sha256": "b7a83d88451810cfbebb11483e4a627a5caa35dda66535da465081565d1f5adf"
         }
       ]

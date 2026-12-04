@@ -4,12 +4,10 @@ The catalog of installable wake words and phrases for the Arya clients, with the
 pinned model for each supported engine. It is organized as a dictionary, like a
 skills repository: one folder per phrase, a machine-readable manifest, and a README.
 
-A phrase is listed here once it has a finished model. The installable model
-files are published as this repository's release assets, and entries pin them by
-URL and SHA-256; Git itself holds no binaries. Training code, evaluation evidence
-and candidates that were not selected live in
-[Keryxion/wakeword-training](https://github.com/Keryxion/wakeword-training),
-which builds and tests the models.
+Each phrase folder contains its selected ONNX head, TFLite model, and ESPHome
+manifest as ordinary Git files. Clone or check out a tag to get those exact
+models. Training and evaluation tooling lives in
+[Keryxion/wakeword-training](https://github.com/Keryxion/wakeword-training).
 Until 2026-11-17 the name `Keryxion/wakewords` belonged to that training
 repository, so older links to it may not mean this catalog.
 
@@ -114,11 +112,11 @@ Each manifest at `words/<slug>/wakeword.json` contains:
 - `phrase`: the exact phrase sent in cooperative wake claims.
 - `models`: formats available for that phrase, keyed by `micro_wake_word` or
   `open_wake_word`. Missing formats are unavailable.
-- Each format's `url` and `sha256`: the primary artifact's pinned release URL
+- Each format's `url` and `sha256`: the primary artifact's tagged raw-file URL
   and SHA-256. microWakeWord's primary file is its ESPHome JSON manifest;
   openWakeWord's is an ONNX head.
 - microWakeWord's `files`: the referenced TFLite artifact, with its own `url`
-  and `sha256`. Download beside the manifest using the release asset's name.
+  and `sha256`. Download beside the manifest using the checked-in filename.
 
 See [Hey Sakura's manifest](words/hey_sakura/wakeword.json) for a complete example.
 Server-specific URLs and rewritten microWakeWord manifests belong in the local
@@ -130,25 +128,16 @@ installed model. A phrase configuration alone is not an installable detector.
 
 ## Add or update a phrase
 
-1. Publish the finished model files as versioned release assets in this
-   repository, with SHA256SUMS and license attribution. Model files are
-   byte-identical to the ones the training repository built and evaluated. Each
-   microWakeWord manifest is the training build's manifest with one addition: a
-   top-level `sha256` of its TFLite model, so a device given only the manifest
-   URL can verify the model it downloads. Evaluation evidence stays in the
-   training repository.
-2. Add or update `words/<slug>/wakeword.json`, its README, and `index.json`. Preserve the exact
-   phrase, supported engines, pinned artifact URLs and verified hashes. Document
-   evaluation limitations and license terms; do not infer device validation.
-3. Verify downloaded bytes against every hash. Run `python3 tools/validate.py`
-   and `git diff --check`, then submit a pull request.
+1. Put the evaluated ONNX, TFLite and ESPHome JSON directly in `words/<slug>/`.
+   Replace a superseded file at the same path. The ESPHome manifest names the
+   adjacent TFLite and includes its SHA-256.
+2. Update the phrase manifest with each changed file's SHA-256 and tagged URL
+   (`https://raw.githubusercontent.com/Keryxion/wakewords/<tag>/words/<slug>/<file>`).
+   Update the entry version and evaluation in `index.json`. Keep the attribution
+   and detector settings in the phrase README.
+3. Run `python3 tools/validate.py` and `git diff --check`, then submit the
+   changes through a pull request. Tag the commit containing the verified
+   models with the version used in the URLs. Existing tags retain earlier bytes.
 
-Every listed file was checked against the release's SHA256SUMS. Their
-READMEs preserve known accuracy limitations. They do not change client defaults.
-
-Release assets are public. A device can add a microWakeWord model directly from
-its manifest URL, for example
-`https://github.com/Keryxion/wakewords/releases/download/models-2026-11-17.2/hey_arya-microwakeword.json`:
-it downloads the manifest, then the TFLite file named beside it, and checks the
-manifest's `sha256`. Devices only compete in wake arbitration for the same
-phrase when they load the same manifest.
+For direct ESPHome installation, use the tagged raw URL of the phrase's
+microWakeWord JSON. Its relative model filename resolves beside it at the same tag.

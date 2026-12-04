@@ -1,0 +1,18 @@
+{
+  "phrase": "Hey Sakura",
+  "engine": "openWakeWord",
+  "training_repository": "Keryxion/wakeword-training",
+  "source_commit": "94936b0b8f2d8e98d6336300c879ba9e0261eb09",
+  "engine_revision": "dscripka/openWakeWord@368c03716d1e92591906a84949bc477f3a834455",
+  "evaluation_recordings": {
+    "repository": "Keryxion/voice-recordings",
+    "commit": "bdddf35885f2b9a52e2254eb84142d4ac5cb96dd"
+  },
+  "attribution": [
+    "Piper LibriTTS-R (LibriTTS-R data, CC BY 4.0), Kokoro-82M (hexgrad, Apache-2.0), Coqui VCTK VITS (Eren Gölge / Coqui, VCTK corpus), maintained coqui-tts 0.28.0 (Idiap).",
+    "Google speech embedding and openWakeWord frontend. openWakeWord ACAV100M negative features carry CC BY-NC-SA 4.0. Backgrounds include AudioSet and MIT room impulse responses. Retain upstream dataset and model terms.",
+    "Owner recordings used for evaluation only."
+  ],
+  "training_recipe": "Piper LibriTTS, Kokoro and Coqui VCTK. 6000, 3000 and 600 training clips respectively.",
+  "packaging": "ONNX IR 9. Output-equivalence checked against the original export. Replayed the exact packaged model on the seven owner sessions."
+}
