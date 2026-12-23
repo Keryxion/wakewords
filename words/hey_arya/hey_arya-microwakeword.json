@@ -4,9 +4,9 @@
   "label": "Hey Arya",
   "author": "Keryxion",
   "website": "https://github.com/Keryxion/arya-esp32",
-  "source": "Trained with kahrendt/microWakeWord (mixednet, int8 streaming) on Piper/Kokoro synthetic \"hey arya\" clips with context templates, adversarial negatives, MIT RIRs and AudioSet noise; microWakeWord speech/dinner_party/no_speech negative sets plus LibriSpeech train-clean-100 read speech (speakers disjoint from dev-clean/test-clean). Keryxion/wakeword-training release hey_arya-sweeps-2026-12-03, model hey_arya-e1-libri-r3-microwakeword.",
+  "source": "Trained with kahrendt/microWakeWord (mixednet, 20k steps, int8 streaming) on Piper LibriTTS synthetic \"hey arya\" clips, adversarial negatives, MIT RIRs and AudioSet noise; microWakeWord speech/dinner_party/no_speech negative sets.",
   "model": "hey_arya-microwakeword.tflite",
-  "sha256": "b7a83d88451810cfbebb11483e4a627a5caa35dda66535da465081565d1f5adf",
+  "sha256": "f20bcfb6a482f1f4aa55df25c7a9159d7e6cbc06236c43d28ad01be95a4e281a",
   "trained_languages": [
     "en"
   ],
@@ -22,16 +22,13 @@
     "minimum_esphome_version": "2024.7.0"
   },
   "calibration": {
-    "test_set": "Host replay: synthetic holdout (225 positives), LibriSpeech dev-clean 5.4 h / test-clean 5.4 h, 22 owner Hey Arya recordings, 120 owner negative clips",
+    "test_set": "751 held-out augmented synthetic positives; 1.2 h dinner-party ambient (DiPCo)",
     "cutoffs": {
-      "0.91": {
-        "synthetic_holdout_recall": 0.969,
-        "dev_clean_false_accepts_per_hour": 0.19,
-        "test_clean_false_accepts_per_hour": 0.74,
-        "owner_recall": "21/22",
-        "owner_negative_fraction": 0.05
-      }
+      "0.94": {"false_rejection_rate": 0.1065, "false_accepts_per_hour": 0.0},
+      "0.91": {"false_rejection_rate": 0.0892, "false_accepts_per_hour": 0.306},
+      "0.85": {"false_rejection_rate": 0.0759, "false_accepts_per_hour": 0.613},
+      "0.80": {"false_rejection_rate": 0.0679, "false_accepts_per_hour": 1.226}
     },
-    "generated_at": "2026-12-03T00:00:00+00:00"
+    "generated_at": "2026-11-08T00:15:00+00:00"
   }
 }
